@@ -45,3 +45,7 @@ Each operation returns the `data` object of Suprsonic's answer as one item. Pric
 ## Support
 
 support@suprsonic.ai. Source: https://github.com/founden-bot/n8n-nodes-suprsonic.
+
+## Usage terms
+
+Suprsonic API calls and outputs may be used inside your own products, apps, agents, and client workflows. Reselling raw API access is not permitted.
