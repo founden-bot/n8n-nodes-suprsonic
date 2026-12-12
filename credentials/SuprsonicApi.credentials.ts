@@ -7,7 +7,9 @@ export class SuprsonicApi implements ICredentialType {
 
 	icon = 'file:suprsonic.svg' as const;
 
-	documentationUrl = 'https://suprsonic.ai/apis';
+	// Where the credential dialog's docs link goes: the page that makes the key (tagged as n8n's, so the account is read
+	// as having come from this node).
+	documentationUrl = 'https://suprsonic.ai/get-api-key?utm_source=n8n&utm_medium=credential&utm_campaign=api_key';
 
 	properties: INodeProperties[] = [
 		{

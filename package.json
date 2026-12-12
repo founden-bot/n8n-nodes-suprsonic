@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-suprsonic",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Suprsonic for n8n: Google search, web scraping, screenshots, company enrichment, work email finding and verification, images and transcription through one API key.",
   "keywords": [
     "n8n-community-node-package",

@@ -18,7 +18,7 @@ outputs: [NodeConnectionTypes.Main],
 credentials: [{ name: 'suprsonicApi', required: true }],
 requestDefaults: {
 baseURL: 'https://suprsonic.ai',
-headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'User-Agent': "n8n-nodes-suprsonic/0.1.0" },
+headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'User-Agent': "n8n-nodes-suprsonic/0.1.1" },
 },
 properties: [
 {
