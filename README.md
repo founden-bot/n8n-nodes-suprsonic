@@ -23,6 +23,10 @@ Calls are charged only when they succeed. Credits are bought once, with no subsc
 Larger packs, prepaid balances priced per 1,000 calls and monthly plans are on
 [suprsonic.ai/plans](https://suprsonic.ai/plans?utm_source=n8n&utm_medium=node&utm_campaign=readme_plans).
 
+## What Suprsonic credits buy (in plain English)
+
+One Suprsonic API key and one credit balance cover web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (text to speech), image generation, website screenshots, tech stack lookups, and B2B company/email enrichment. Credits never expire and failed calls cost 0 credits.
+
 ## Working workflow examples
 
 Import any workflow JSON below into n8n (**Workflows > Import from File**), pick your **Suprsonic API** credential on each Suprsonic node, and click **Execute workflow** to see a live result in under 2 minutes:
@@ -30,6 +34,9 @@ Import any workflow JSON below into n8n (**Workflows > Import from File**), pick
 - [**Lead enrichment (company data + verified email + recent news)**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/lead-enrichment.json): enriches a domain, checks deliverability on a lead email, and fetches recent news in one run.
 - [**Audio or YouTube video transcription brief**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/media-transcribe-brief.json): extracts video details and produces a speaker-labeled transcript with timestamps from any public audio or video URL.
 - [**Competitor page monitor (scrape + screenshot + tech stack)**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/competitor-page-monitor.json): scrapes a URL to Markdown, captures a PNG screenshot, and pulls WHOIS, DNS, and tech-stack intel.
+- [**Google Maps leads + website tech stack + verified email**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/google-maps-leads-and-tech-stack.json): pulls local businesses from Google Maps, inspects their site tech stack, finds a work email, and verifies deliverability on one key.
+- [**Deep web research report + branded cover image**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/deep-research-and-cover-image.json): runs multi-source web research with citations and generates a matching 16:9 editorial cover image in one run.
+- [**Google Shopping & web SERP price tracker**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/google-shopping-and-serp-tracker.json): pulls live Google Shopping product listings, checks organic Google SERP rankings, and scrapes the top landing page to Markdown.
 
 ## Operations
 

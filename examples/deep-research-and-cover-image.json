@@ -1,0 +1,120 @@
+{
+  "name": "Suprsonic: Deep Web Research Report + Branded Cover Image",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "d1b2c3d4-4444-4000-8000-000000000001",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d1b2c3d4-4444-4000-8000-000000000002",
+              "name": "topic",
+              "value": "Latest enterprise adoption trends in AI workflow automation 2026",
+              "type": "string"
+            },
+            {
+              "id": "d1b2c3d4-4444-4000-8000-000000000003",
+              "name": "image_prompt",
+              "value": "Clean editorial tech illustration showing connected data pipelines, clean white and deep navy palette, minimal geometric style, no text",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d1b2c3d4-4444-4000-8000-000000000004",
+      "name": "Brief topic",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "resource": "search",
+        "operation": "research",
+        "researchQuery": "={{ $json.topic }}",
+        "researchOptions": {
+          "depth": "standard",
+          "synthesis": true,
+          "enrich_entities": true,
+          "max_sources": 10
+        }
+      },
+      "id": "d1b2c3d4-4444-4000-8000-000000000005",
+      "name": "Run deep research report",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "images",
+        "imagesPrompt": "={{ $('Brief topic').item.json.image_prompt }}",
+        "imagesOptions": {
+          "aspect_ratio": "16:9",
+          "image_size": "1024px"
+        }
+      },
+      "id": "d1b2c3d4-4444-4000-8000-000000000006",
+      "name": "Generate cover image",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [660, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d1b2c3d4-4444-4000-8000-000000000007",
+              "name": "research_report",
+              "value": "={{ $('Run deep research report').item.json }}",
+              "type": "object"
+            },
+            {
+              "id": "d1b2c3d4-4444-4000-8000-000000000008",
+              "name": "cover_image",
+              "value": "={{ $json }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d1b2c3d4-4444-4000-8000-000000000009",
+      "name": "Publish-ready brief",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [880, 0]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [[{ "node": "Brief topic", "type": "main", "index": 0 }]]
+    },
+    "Brief topic": {
+      "main": [[{ "node": "Run deep research report", "type": "main", "index": 0 }]]
+    },
+    "Run deep research report": {
+      "main": [[{ "node": "Generate cover image", "type": "main", "index": 0 }]]
+    },
+    "Generate cover image": {
+      "main": [[{ "node": "Publish-ready brief", "type": "main", "index": 0 }]]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

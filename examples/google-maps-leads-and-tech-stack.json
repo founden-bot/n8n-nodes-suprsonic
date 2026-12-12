@@ -1,0 +1,175 @@
+{
+  "name": "Suprsonic: Google Maps Leads + Website Tech Stack + Verified Email",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c1b2c3d4-3333-4000-8000-000000000001",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1b2c3d4-3333-4000-8000-000000000002",
+              "name": "maps_query",
+              "value": "dental clinic in Austin Texas",
+              "type": "string"
+            },
+            {
+              "id": "c1b2c3d4-3333-4000-8000-000000000003",
+              "name": "target_domain",
+              "value": "stripe.com",
+              "type": "string"
+            },
+            {
+              "id": "c1b2c3d4-3333-4000-8000-000000000004",
+              "name": "first_name",
+              "value": "Patrick",
+              "type": "string"
+            },
+            {
+              "id": "c1b2c3d4-3333-4000-8000-000000000005",
+              "name": "last_name",
+              "value": "Collison",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c1b2c3d4-3333-4000-8000-000000000006",
+      "name": "Lead inputs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "resource": "search",
+        "operation": "search",
+        "searchQuery": "={{ $json.maps_query }}",
+        "searchOptions": {
+          "mode": "serp",
+          "vertical": "maps",
+          "num_results": 10
+        }
+      },
+      "id": "c1b2c3d4-3333-4000-8000-000000000007",
+      "name": "Search Google Maps",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {
+        "resource": "webPage",
+        "operation": "site-intel",
+        "siteIntelDomain": "={{ $('Lead inputs').item.json.target_domain }}",
+        "siteIntelOptions": {
+          "mode": "overview"
+        }
+      },
+      "id": "c1b2c3d4-3333-4000-8000-000000000008",
+      "name": "Inspect website tech stack",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [660, 0]
+    },
+    {
+      "parameters": {
+        "resource": "email",
+        "operation": "emails",
+        "emailsFirstName": "={{ $('Lead inputs').item.json.first_name }}",
+        "emailsLastName": "={{ $('Lead inputs').item.json.last_name }}",
+        "emailsDomain": "={{ $('Lead inputs').item.json.target_domain }}",
+        "emailsOptions": {}
+      },
+      "id": "c1b2c3d4-3333-4000-8000-000000000009",
+      "name": "Find work email",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [880, 0]
+    },
+    {
+      "parameters": {
+        "resource": "email",
+        "operation": "email-verify",
+        "emailVerifyEmail": "={{ $json.email || ('hello@' + $('Lead inputs').item.json.target_domain) }}"
+      },
+      "id": "c1b2c3d4-3333-4000-8000-000000000010",
+      "name": "Verify email deliverability",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [1100, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1b2c3d4-3333-4000-8000-000000000011",
+              "name": "maps_results",
+              "value": "={{ $('Search Google Maps').item.json }}",
+              "type": "object"
+            },
+            {
+              "id": "c1b2c3d4-3333-4000-8000-000000000012",
+              "name": "tech_stack",
+              "value": "={{ $('Inspect website tech stack').item.json }}",
+              "type": "object"
+            },
+            {
+              "id": "c1b2c3d4-3333-4000-8000-000000000013",
+              "name": "found_email",
+              "value": "={{ $('Find work email').item.json }}",
+              "type": "object"
+            },
+            {
+              "id": "c1b2c3d4-3333-4000-8000-000000000014",
+              "name": "email_verification",
+              "value": "={{ $json }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c1b2c3d4-3333-4000-8000-000000000015",
+      "name": "Qualified lead bundle",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1320, 0]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [[{ "node": "Lead inputs", "type": "main", "index": 0 }]]
+    },
+    "Lead inputs": {
+      "main": [[{ "node": "Search Google Maps", "type": "main", "index": 0 }]]
+    },
+    "Search Google Maps": {
+      "main": [[{ "node": "Inspect website tech stack", "type": "main", "index": 0 }]]
+    },
+    "Inspect website tech stack": {
+      "main": [[{ "node": "Find work email", "type": "main", "index": 0 }]]
+    },
+    "Find work email": {
+      "main": [[{ "node": "Verify email deliverability", "type": "main", "index": 0 }]]
+    },
+    "Verify email deliverability": {
+      "main": [[{ "node": "Qualified lead bundle", "type": "main", "index": 0 }]]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
