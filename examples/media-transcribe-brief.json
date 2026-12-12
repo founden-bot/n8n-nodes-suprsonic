@@ -1,0 +1,108 @@
+{
+  "name": "Suprsonic: Audio & YouTube Video Transcription Brief",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1b2c3d4-1111-4000-8000-000000000001",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1b2c3d4-1111-4000-8000-000000000002",
+              "name": "media_url",
+              "value": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-1111-4000-8000-000000000003",
+      "name": "Media URL",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "video-info",
+        "videoInfoUrl": "={{ $json.media_url }}"
+      },
+      "id": "a1b2c3d4-1111-4000-8000-000000000004",
+      "name": "Get video details",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "transcribe",
+        "transcribeAudioUrl": "={{ $('Media URL').item.json.media_url }}",
+        "transcribeOptions": {
+          "language": "en",
+          "speaker_labels": true
+        }
+      },
+      "id": "a1b2c3d4-1111-4000-8000-000000000005",
+      "name": "Transcribe with speaker labels",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [660, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1b2c3d4-1111-4000-8000-000000000006",
+              "name": "video",
+              "value": "={{ $('Get video details').item.json }}",
+              "type": "object"
+            },
+            {
+              "id": "a1b2c3d4-1111-4000-8000-000000000007",
+              "name": "transcript",
+              "value": "={{ $json }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-1111-4000-8000-000000000008",
+      "name": "Transcript brief",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [880, 0]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [[{ "node": "Media URL", "type": "main", "index": 0 }]]
+    },
+    "Media URL": {
+      "main": [[{ "node": "Get video details", "type": "main", "index": 0 }]]
+    },
+    "Get video details": {
+      "main": [[{ "node": "Transcribe with speaker labels", "type": "main", "index": 0 }]]
+    },
+    "Transcribe with speaker labels": {
+      "main": [[{ "node": "Transcript brief", "type": "main", "index": 0 }]]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

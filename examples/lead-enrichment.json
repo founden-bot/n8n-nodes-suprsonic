@@ -1,0 +1,137 @@
+{
+  "name": "Suprsonic: Lead Enrichment (Company + Verified Email + Latest News)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "e836f1b1-318e-4975-9ab2-2244bf3d9760",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d2fafdd4-300c-4257-a1c3-9fd6a0632d77",
+              "name": "email",
+              "value": "jane.doe@stripe.com",
+              "type": "string"
+            },
+            {
+              "id": "2319ffbf-7f64-42d1-b7f9-1366620ef39c",
+              "name": "domain",
+              "value": "stripe.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f09d5b48-1998-4f43-bf39-a425a958505b",
+      "name": "New lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "resource": "company",
+        "operation": "companies",
+        "companiesDomain": "={{ $json.domain }}",
+        "companiesOptions": {}
+      },
+      "id": "d2f20a16-8805-4341-9e2e-142907128ba2",
+      "name": "Enrich company",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {
+        "resource": "email",
+        "operation": "email-verify",
+        "emailVerifyEmail": "={{ $('New lead').item.json.email }}"
+      },
+      "id": "aec2b9e7-d4d2-4946-a193-eaed24192164",
+      "name": "Verify email",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [660, 0]
+    },
+    {
+      "parameters": {
+        "resource": "search",
+        "operation": "search",
+        "searchQuery": "={{ $('New lead').item.json.domain }} news this month",
+        "searchOptions": {
+          "mode": "serp",
+          "vertical": "news",
+          "num_results": 5
+        }
+      },
+      "id": "478450e8-7357-4097-b640-c214f9c0b9a6",
+      "name": "Latest news",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [880, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6f8edec4-1ae2-4823-914c-aa3ae6a1368d",
+              "name": "company",
+              "value": "={{ $('Enrich company').item.json }}",
+              "type": "object"
+            },
+            {
+              "id": "61fa29ba-2f37-44ff-833e-30e095ecdf5d",
+              "name": "email_check",
+              "value": "={{ $('Verify email').item.json }}",
+              "type": "object"
+            },
+            {
+              "id": "c0b45d45-0e9d-48e1-a9f2-7f33d3ecf433",
+              "name": "news",
+              "value": "={{ $json }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7160e702-eb66-4f4b-976d-af58484d7e75",
+      "name": "Lead profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1100, 0]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [[{ "node": "New lead", "type": "main", "index": 0 }]]
+    },
+    "New lead": {
+      "main": [[{ "node": "Enrich company", "type": "main", "index": 0 }]]
+    },
+    "Enrich company": {
+      "main": [[{ "node": "Verify email", "type": "main", "index": 0 }]]
+    },
+    "Verify email": {
+      "main": [[{ "node": "Latest news", "type": "main", "index": 0 }]]
+    },
+    "Latest news": {
+      "main": [[{ "node": "Lead profile", "type": "main", "index": 0 }]]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

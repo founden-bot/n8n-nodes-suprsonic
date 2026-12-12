@@ -23,6 +23,14 @@ Calls are charged only when they succeed. Credits are bought once, with no subsc
 Larger packs, prepaid balances priced per 1,000 calls and monthly plans are on
 [suprsonic.ai/plans](https://suprsonic.ai/plans?utm_source=n8n&utm_medium=node&utm_campaign=readme_plans).
 
+## Working workflow examples
+
+Import any workflow JSON below into n8n (**Workflows > Import from File**), pick your **Suprsonic API** credential on each Suprsonic node, and click **Execute workflow** to see a live result in under 2 minutes:
+
+- [**Lead enrichment (company data + verified email + recent news)**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/lead-enrichment.json): enriches a domain, checks deliverability on a lead email, and fetches recent news in one run.
+- [**Audio or YouTube video transcription brief**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/media-transcribe-brief.json): extracts video details and produces a speaker-labeled transcript with timestamps from any public audio or video URL.
+- [**Competitor page monitor (scrape + screenshot + tech stack)**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/competitor-page-monitor.json): scrapes a URL to Markdown, captures a PNG screenshot, and pulls WHOIS, DNS, and tech-stack intel.
+
 ## Operations
 
 | Operation | What it returns |
