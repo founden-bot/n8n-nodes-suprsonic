@@ -1,0 +1,4 @@
+provider,pricing_model,price_per_1k,monthly_minimum,failed_call_cost,unified_multimodal
+Suprsonic (/v1/email/verify),Prepaid balance ($25+) or non-expiring packs,"$6.00 / 1,000 verifications",$0,$0,Yes (+ Company Enrich + Search)
+"ZeroBounce (ZeroBounce ONE, verified Dec 8)",Monthly subscription ($99/mo min 10k; PAYG $39/2k),"$9.90 / 1,000 (PAYG $19.50 / 1k)",$99 / mo subscription,Unknowns billed on some tiers,No (email verify only)
+"Savings at 25,000 verifications/month",Suprsonic balance vs ZeroBounce ONE,$150 vs $247.50,Save 39% + zero unused monthly credits,$0 on Suprsonic,Drop-in ZeroBounce route available

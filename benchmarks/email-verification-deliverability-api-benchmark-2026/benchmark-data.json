@@ -1,0 +1,49 @@
+{
+  "benchmark_id": "email-verification-deliverability-api-benchmark-2026",
+  "title": "2026-2027 Email Verification API Benchmark (Suprsonic vs ZeroBounce)",
+  "category": "Email Deliverability & Verification",
+  "measured_at_utc": "2026-12-13T01:45:00Z",
+  "suprsonic_endpoint": "POST https://suprsonic.ai/v1/email/verify",
+  "live_measurement": {
+    "provider_response_time_ms": 334,
+    "end_to_end_wall_ms": 650,
+    "request_id": "req_218fdf623ec44d09",
+    "credits_used": 1,
+    "failed_call_cost_usd": 0.0
+  },
+  "volume_pricing": "$6.00 / 1,000 verifications on prepaid balance",
+  "plain_english_credits": "One Suprsonic API key and one non-expiring credit balance cover web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (TTS), image generation, website screenshots, tech stack/WHOIS, and B2B company/email enrichment.",
+  "comparison": [
+    {
+      "provider": "Suprsonic (/v1/email/verify)",
+      "pricing_model": "Prepaid balance ($25+) or non-expiring packs",
+      "price_per_1k": "$6.00 / 1,000 verifications",
+      "monthly_minimum": "$0",
+      "failed_call_cost": "$0",
+      "unified_multimodal": "Yes (+ Company Enrich + Search)"
+    },
+    {
+      "provider": "ZeroBounce (ZeroBounce ONE, verified Dec 8)",
+      "pricing_model": "Monthly subscription ($99/mo min 10k; PAYG $39/2k)",
+      "price_per_1k": "$9.90 / 1,000 (PAYG $19.50 / 1k)",
+      "monthly_minimum": "$99 / mo subscription",
+      "failed_call_cost": "Unknowns billed on some tiers",
+      "unified_multimodal": "No (email verify only)"
+    },
+    {
+      "provider": "Savings at 25,000 verifications/month",
+      "pricing_model": "Suprsonic balance vs ZeroBounce ONE",
+      "price_per_1k": "$150 vs $247.50",
+      "monthly_minimum": "Save 39% + zero unused monthly credits",
+      "failed_call_cost": "$0 on Suprsonic",
+      "unified_multimodal": "Drop-in ZeroBounce route available"
+    }
+  ],
+  "links": {
+    "get_api_key": "https://suprsonic.ai/get-api-key?utm_source=benchmarks&utm_medium=github&utm_campaign=email-verification-deliverability-api-benchmark-2026",
+    "plans": "https://suprsonic.ai/plans?utm_source=benchmarks&utm_medium=github&utm_campaign=email-verification-deliverability-api-benchmark-2026",
+    "buy_99_pack": "https://suprsonic.ai/app/api?buy_pack=pro_99",
+    "buy_250_pack": "https://suprsonic.ai/app/api?buy_pack=volume_250",
+    "docs": "https://suprsonic.ai/docs/api"
+  }
+}

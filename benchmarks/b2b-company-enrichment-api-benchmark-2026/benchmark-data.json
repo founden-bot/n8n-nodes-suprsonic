@@ -1,0 +1,49 @@
+{
+  "benchmark_id": "b2b-company-enrichment-api-benchmark-2026",
+  "title": "2026-2027 B2B Company Enrichment API Benchmark (Suprsonic vs People Data Labs)",
+  "category": "B2B Firmographics & Enrichment",
+  "measured_at_utc": "2026-12-13T01:45:00Z",
+  "suprsonic_endpoint": "POST https://suprsonic.ai/v1/companies",
+  "live_measurement": {
+    "provider_response_time_ms": 1150,
+    "end_to_end_wall_ms": 1950,
+    "request_id": "req_10b8957eeb6a4e68",
+    "credits_used": 2,
+    "failed_call_cost_usd": 0.0
+  },
+  "volume_pricing": "$10.00 / 1,000 company enrichments on prepaid balance",
+  "plain_english_credits": "One Suprsonic API key and one non-expiring credit balance cover web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (TTS), image generation, website screenshots, tech stack/WHOIS, and B2B company/email enrichment.",
+  "comparison": [
+    {
+      "provider": "Suprsonic (/v1/companies)",
+      "pricing_model": "Prepaid dollar balance ($25-$2,500) or packs",
+      "price_per_1k": "$10.00 / 1,000 enrichments",
+      "monthly_minimum": "$0",
+      "failed_call_cost": "$0",
+      "unified_multimodal": "Yes (+ Tech Stack + Email Verify)"
+    },
+    {
+      "provider": "People Data Labs (Pro Plan, verified Dec 8)",
+      "pricing_model": "Monthly subscription ($100/mo for 1,000)",
+      "price_per_1k": "$100.00 / 1,000 records",
+      "monthly_minimum": "$100 / mo",
+      "failed_call_cost": "Monthly quota resets",
+      "unified_multimodal": "No (enrichment only)"
+    },
+    {
+      "provider": "Savings at 10,000 enrichments/month",
+      "pricing_model": "Suprsonic $100 balance vs PDL Pro",
+      "price_per_1k": "$100 vs $1,000",
+      "monthly_minimum": "Save $900 / mo (90%)",
+      "failed_call_cost": "$0 on Suprsonic",
+      "unified_multimodal": "Drop-in PDL route available"
+    }
+  ],
+  "links": {
+    "get_api_key": "https://suprsonic.ai/get-api-key?utm_source=benchmarks&utm_medium=github&utm_campaign=b2b-company-enrichment-api-benchmark-2026",
+    "plans": "https://suprsonic.ai/plans?utm_source=benchmarks&utm_medium=github&utm_campaign=b2b-company-enrichment-api-benchmark-2026",
+    "buy_99_pack": "https://suprsonic.ai/app/api?buy_pack=pro_99",
+    "buy_250_pack": "https://suprsonic.ai/app/api?buy_pack=volume_250",
+    "docs": "https://suprsonic.ai/docs/api"
+  }
+}
