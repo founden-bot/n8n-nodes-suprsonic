@@ -29,14 +29,6 @@
       "monthly_minimum": "$100 / mo",
       "failed_call_cost": "Monthly quota resets",
       "unified_multimodal": "No (enrichment only)"
-    },
-    {
-      "provider": "Savings at 10,000 enrichments/month",
-      "pricing_model": "Suprsonic $100 balance vs PDL Pro",
-      "price_per_1k": "$100 vs $1,000",
-      "monthly_minimum": "Save $900 / mo (90%)",
-      "failed_call_cost": "$0 on Suprsonic",
-      "unified_multimodal": "Drop-in PDL route available"
     }
   ],
   "links": {

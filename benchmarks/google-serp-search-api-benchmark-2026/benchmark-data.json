@@ -29,14 +29,6 @@
       "monthly_minimum": "$75 / mo (Starter $25/mo)",
       "failed_call_cost": "Counts against quota on retries",
       "unified_multimodal": "No (SERP only)"
-    },
-    {
-      "provider": "Savings at 50,000 searches/month",
-      "pricing_model": "Suprsonic $250 balance vs SerpAPI",
-      "price_per_1k": "$150/mo vs $750/mo",
-      "monthly_minimum": "Save $600 / mo (80%)",
-      "failed_call_cost": "$0 on Suprsonic",
-      "unified_multimodal": "Drop-in JSON compatible"
     }
   ],
   "links": {

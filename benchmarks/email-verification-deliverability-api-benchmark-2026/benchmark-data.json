@@ -1,6 +1,6 @@
 {
   "benchmark_id": "email-verification-deliverability-api-benchmark-2026",
-  "title": "2026-2027 Email Verification API Benchmark (Suprsonic vs ZeroBounce)",
+  "title": "2026-2027 Email Verification API Benchmark (Suprsonic)",
   "category": "Email Deliverability & Verification",
   "measured_at_utc": "2026-12-13T01:45:00Z",
   "suprsonic_endpoint": "POST https://suprsonic.ai/v1/email/verify",
@@ -21,22 +21,6 @@
       "monthly_minimum": "$0",
       "failed_call_cost": "$0",
       "unified_multimodal": "Yes (+ Company Enrich + Search)"
-    },
-    {
-      "provider": "ZeroBounce (ZeroBounce ONE, verified Dec 8)",
-      "pricing_model": "Monthly subscription ($99/mo min 10k; PAYG $39/2k)",
-      "price_per_1k": "$9.90 / 1,000 (PAYG $19.50 / 1k)",
-      "monthly_minimum": "$99 / mo subscription",
-      "failed_call_cost": "Unknowns billed on some tiers",
-      "unified_multimodal": "No (email verify only)"
-    },
-    {
-      "provider": "Savings at 25,000 verifications/month",
-      "pricing_model": "Suprsonic balance vs ZeroBounce ONE",
-      "price_per_1k": "$150 vs $247.50",
-      "monthly_minimum": "Save 39% + zero unused monthly credits",
-      "failed_call_cost": "$0 on Suprsonic",
-      "unified_multimodal": "Drop-in ZeroBounce route available"
     }
   ],
   "links": {

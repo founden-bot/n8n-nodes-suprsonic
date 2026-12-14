@@ -1,8 +1,8 @@
 # 2026-2027 B2B Company Enrichment API Benchmark (Suprsonic vs People Data Labs)
 
-**Category:** B2B Firmographics & Enrichment | **Measured live:** 2026-12-13 UTC | **Live Request ID:** `req_10b8957eeb6a4e68` | **House-Styled PDF Report:** [`b2b-company-enrichment-api-benchmark-2026.pdf`](./b2b-company-enrichment-api-benchmark-2026.pdf)
+**Category:** B2B Firmographics & Enrichment | **Measured live:** 2026-12-13 UTC | **Live Request ID:** `req_10b8957eeb6a4e68`
 
-Compares B2B company enrichment (industry, headcount, location, founding year, revenue range, social links) across developer APIs. Suprsonic charges $10.00 per 1,000 enrichments on a prepaid balance versus People Data Labs' published Pro plan ($100/mo for 1,000 records = $100/1k, verified Dec 8 2026): a 90% cost reduction.
+Compares B2B company enrichment (industry, headcount, location, founding year, revenue range, social links) across developer APIs. Suprsonic charges $10.00 per 1,000 enrichments on a prepaid balance versus People Data Labs' published Pro plan ($100/mo for 1,000 records = $100/1k, verified Dec 8 2026): 90% less at that plan's volume. Its larger plans cost less per 1,000.
 
 ## What Suprsonic credits buy (in plain English)
 
@@ -22,11 +22,11 @@ One Suprsonic API key and one non-expiring credit balance pay for web scraping a
 |---|---|---|---|---|---|
 | **Suprsonic (/v1/companies)** | Prepaid dollar balance ($25-$2,500) or packs | $10.00 / 1,000 enrichments | $0 | $0 | Yes (+ Tech Stack + Email Verify) |
 | **People Data Labs (Pro Plan, verified Dec 8)** | Monthly subscription ($100/mo for 1,000) | $100.00 / 1,000 records | $100 / mo | Monthly quota resets | No (enrichment only) |
-| **Savings at 10,000 enrichments/month** | Suprsonic $100 balance vs PDL Pro | $100 vs $1,000 | Save $900 / mo (90%) | $0 on Suprsonic | Drop-in PDL route available |
+
+Prices compared are each vendor's own published price on the plan named, at the monthly volume that plan includes (read 8 Dec 2026); their larger plans cost less per 1,000. Suprsonic is not affiliated with or endorsed by the vendors named here; their names are trademarks of their owners.
 
 ## Files in this benchmark package
 
-- [`b2b-company-enrichment-api-benchmark-2026.pdf`](./b2b-company-enrichment-api-benchmark-2026.pdf): House-styled executive PDF report
 - [`benchmark-data.json`](./benchmark-data.json): Structured JSON dataset
 - [`comparison-table.csv`](./comparison-table.csv): Spreadsheet-ready comparison CSV
 - [`run_benchmark.py`](./run_benchmark.py): Reproducible Python benchmark script

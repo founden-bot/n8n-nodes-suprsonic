@@ -1,8 +1,8 @@
 # 2026-2027 Google Maps Places & Reviews API Benchmark (Local Lead Pipelines)
 
-**Category:** Google Maps Places & Reviews | **Measured live:** 2026-12-13 UTC | **Live Request ID:** `req_46842a97b1fb4499` | **House-Styled PDF Report:** [`google-maps-places-reviews-api-benchmark-2026.pdf`](./google-maps-places-reviews-api-benchmark-2026.pdf)
+**Category:** Google Maps Places & Reviews | **Measured live:** 2026-12-13 UTC | **Live Request ID:** `req_46842a97b1fb4499`
 
-Measures real-world latency and cost per local business lead for Google Maps place and review extraction. Suprsonic delivers SerpAPI-compatible local_results and reviews JSON at $6/1k searches ($0.0003/place) versus $15/1k on SerpAPI Developer, on the same API key as site tech-stack and email verification.
+Measures real-world latency and cost per local business lead for Google Maps place and review extraction. Suprsonic returns local_results and reviews in SerpAPI's field names at $6/1k searches ($0.0003/place) versus $15/1k on SerpAPI's Developer plan (5,000 searches a month; its larger plans cost less per 1,000), on the same API key as site tech-stack and email verification.
 
 ## What Suprsonic credits buy (in plain English)
 
@@ -24,9 +24,10 @@ One Suprsonic API key and one non-expiring credit balance pay for web scraping a
 | **SerpAPI Google Maps (Developer Plan)** | Monthly subscription ($75/mo for 5,000) | $15.00 / 1,000 searches | $75 / mo | Monthly credit expiration | No (SERP/Maps only) |
 | **Suprsonic Google Shopping (vertical=shopping)** | Prepaid dollar balance or credit packs | $3.00 / 1,000 searches (live: 2,488 ms) | $0 | $0 | Yes (same key) |
 
+Prices compared are each vendor's own published price on the plan named, at the monthly volume that plan includes (read 8 Dec 2026); their larger plans cost less per 1,000. Suprsonic is not affiliated with or endorsed by the vendors named here; their names are trademarks of their owners.
+
 ## Files in this benchmark package
 
-- [`google-maps-places-reviews-api-benchmark-2026.pdf`](./google-maps-places-reviews-api-benchmark-2026.pdf): House-styled executive PDF report
 - [`benchmark-data.json`](./benchmark-data.json): Structured JSON dataset
 - [`comparison-table.csv`](./comparison-table.csv): Spreadsheet-ready comparison CSV
 - [`run_benchmark.py`](./run_benchmark.py): Reproducible Python benchmark script

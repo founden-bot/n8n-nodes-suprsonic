@@ -1,8 +1,8 @@
-# 2026-2027 Email Verification API Benchmark (Suprsonic vs ZeroBounce)
+# 2026-2027 Email Verification API Benchmark (Suprsonic)
 
-**Category:** Email Deliverability & Verification | **Measured live:** 2026-12-13 UTC | **Live Request ID:** `req_218fdf623ec44d09` | **House-Styled PDF Report:** [`email-verification-deliverability-api-benchmark-2026.pdf`](./email-verification-deliverability-api-benchmark-2026.pdf)
+**Category:** Email Deliverability & Verification | **Measured live:** 2026-12-13 UTC | **Live Request ID:** `req_218fdf623ec44d09`
 
-Benchmarks real-time SMTP, MX, disposable, and catch-all email verification latency and pricing. Suprsonic verifies addresses in ~334 ms at $6.00 per 1,000 on prepaid volume balances versus ZeroBounce ONE's published $9.90 per 1,000 ($99/mo minimum, verified Dec 8 2026): 39% cheaper with zero monthly commitment.
+Measures real-time email verification latency and price: the mail server (MX) lookup, the mailbox check and throwaway-domain detection. Suprsonic verifies an address in about 334 ms at $6.00 per 1,000 on a prepaid balance with no monthly minimum, and a check that fails on our side costs $0. Each address comes back valid, invalid, unknown (the mailbox neither confirmed nor refused) or do_not_mail (a throwaway domain), with the reason; there is no separate catch-all flag.
 
 ## What Suprsonic credits buy (in plain English)
 
@@ -16,17 +16,14 @@ One Suprsonic API key and one non-expiring credit balance pay for web scraping a
 - **Volume pricing:** $6.00 / 1,000 verifications on prepaid balance
 - **Live request proof:** `req_218fdf623ec44d09`
 
-## Pricing & Capability Comparison (2026-2027)
+## Pricing (2026-2027)
 
 | Provider / Option | Pricing Model | Effective Rate | Monthly Minimum | Failed Calls | Unified Multimodal |
 |---|---|---|---|---|---|
 | **Suprsonic (/v1/email/verify)** | Prepaid balance ($25+) or non-expiring packs | $6.00 / 1,000 verifications | $0 | $0 | Yes (+ Company Enrich + Search) |
-| **ZeroBounce (ZeroBounce ONE, verified Dec 8)** | Monthly subscription ($99/mo min 10k; PAYG $39/2k) | $9.90 / 1,000 (PAYG $19.50 / 1k) | $99 / mo subscription | Unknowns billed on some tiers | No (email verify only) |
-| **Savings at 25,000 verifications/month** | Suprsonic balance vs ZeroBounce ONE | $150 vs $247.50 | Save 39% + zero unused monthly credits | $0 on Suprsonic | Drop-in ZeroBounce route available |
 
 ## Files in this benchmark package
 
-- [`email-verification-deliverability-api-benchmark-2026.pdf`](./email-verification-deliverability-api-benchmark-2026.pdf): House-styled executive PDF report
 - [`benchmark-data.json`](./benchmark-data.json): Structured JSON dataset
 - [`comparison-table.csv`](./comparison-table.csv): Spreadsheet-ready comparison CSV
 - [`run_benchmark.py`](./run_benchmark.py): Reproducible Python benchmark script

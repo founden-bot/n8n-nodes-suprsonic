@@ -1,8 +1,8 @@
 # 2026-2027 Google SERP API Pricing & Latency Benchmark (Suprsonic vs SerpAPI)
 
-**Category:** Google SERP, News, Scholar & Shopping | **Measured live:** 2026-12-13 UTC | **Live Request ID:** `req_faabda37703e4f77` | **House-Styled PDF Report:** [`google-serp-search-api-benchmark-2026.pdf`](./google-serp-search-api-benchmark-2026.pdf)
+**Category:** Google SERP, News, Scholar & Shopping | **Measured live:** 2026-12-13 UTC | **Live Request ID:** `req_faabda37703e4f77`
 
-Head-to-head pricing and latency benchmark comparing Suprsonic's SerpAPI-compatible Google Web, News, Scholar, and Shopping search route ($3/1k on prepaid balance) against SerpAPI's published Developer plan ($75/mo for 5,000 searches = $15/1k, verified Dec 8 2026): an 80% cost reduction with zero monthly lock-in.
+Head-to-head pricing and latency benchmark comparing Suprsonic's Google Web, News, Scholar, and Shopping search route, which accepts SerpAPI-style requests ($3/1k on prepaid balance), against SerpAPI's published Developer plan ($75/mo for 5,000 searches = $15/1k, verified Dec 8 2026): 80% less at that plan's volume, with no monthly lock-in. SerpAPI's larger plans cost less per 1,000.
 
 ## What Suprsonic credits buy (in plain English)
 
@@ -22,11 +22,11 @@ One Suprsonic API key and one non-expiring credit balance pay for web scraping a
 |---|---|---|---|---|---|
 | **Suprsonic (/v1/serpapi/search.json)** | Prepaid dollar balance ($25-$2,500) or packs | $3.00 / 1,000 searches | $0 | $0 | Yes (Web, News, Scholar, Shopping) |
 | **SerpAPI (Developer Plan, verified Dec 8)** | Monthly subscription ($75/mo for 5,000) | $15.00 / 1,000 searches | $75 / mo (Starter $25/mo) | Counts against quota on retries | No (SERP only) |
-| **Savings at 50,000 searches/month** | Suprsonic $250 balance vs SerpAPI | $150/mo vs $750/mo | Save $600 / mo (80%) | $0 on Suprsonic | Drop-in JSON compatible |
+
+Prices compared are each vendor's own published price on the plan named, at the monthly volume that plan includes (read 8 Dec 2026); their larger plans cost less per 1,000. Suprsonic is not affiliated with or endorsed by the vendors named here; their names are trademarks of their owners.
 
 ## Files in this benchmark package
 
-- [`google-serp-search-api-benchmark-2026.pdf`](./google-serp-search-api-benchmark-2026.pdf): House-styled executive PDF report
 - [`benchmark-data.json`](./benchmark-data.json): Structured JSON dataset
 - [`comparison-table.csv`](./comparison-table.csv): Spreadsheet-ready comparison CSV
 - [`run_benchmark.py`](./run_benchmark.py): Reproducible Python benchmark script
