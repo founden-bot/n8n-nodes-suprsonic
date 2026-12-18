@@ -1,5 +1,7 @@
 # n8n-nodes-suprsonic
 
+**Official n8n Verified Community Node** (approved by the n8n team for n8n Cloud and self-hosted n8n).
+
 The [Suprsonic](https://suprsonic.ai/?utm_source=n8n&utm_medium=node&utm_campaign=readme) node for [n8n](https://n8n.io): Google search (web,
 News, Scholar, Shopping, Maps places and reviews), web scraping to Markdown, screenshots, research reports, company
 enrichment, work email finding and verification, phone validation, website tech stack and WHOIS, image generation,
@@ -7,7 +9,9 @@ transcription and video details, all through one API key. It also works as a too
 
 ## Install
 
-In n8n, open **Settings > Community Nodes**, choose **Install**, and enter `n8n-nodes-suprsonic`.
+- **n8n Cloud & verified nodes panel**: search **Suprsonic** in n8n's nodes panel (rolling out with n8n's verified release batch).
+- **Self-hosted n8n (immediate)**: open **Settings > Community Nodes**, choose **Install**, and enter `n8n-nodes-suprsonic`.
+- **Importable workflow templates**: see [founden-bot/n8n-suprsonic-workflows](https://github.com/founden-bot/n8n-suprsonic-workflows) and [suprsonic.ai/integrations/n8n](https://suprsonic.ai/integrations/n8n?utm_source=n8n&utm_medium=node&utm_campaign=readme).
 
 ## Credentials
 
