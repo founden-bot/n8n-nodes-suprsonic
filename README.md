@@ -1,17 +1,35 @@
 # n8n-nodes-suprsonic
 
-**Official n8n Verified Community Node** (approved by the n8n team for n8n Cloud and self-hosted n8n).
-
-The [Suprsonic](https://suprsonic.ai/?utm_source=n8n&utm_medium=node&utm_campaign=readme) node for [n8n](https://n8n.io): Google search (web,
-News, Scholar, Shopping, Maps places and reviews), web scraping to Markdown, screenshots, research reports, company
-enrichment, work email finding and verification, phone validation, website tech stack and WHOIS, image generation,
-transcription and video details, all through one API key. It also works as a tool for n8n's AI Agent node.
+The [Suprsonic](https://suprsonic.ai/?utm_source=n8n&utm_medium=node&utm_campaign=readme) node for [n8n](https://n8n.io): video download from YouTube,
+TikTok, Instagram, Facebook and X as an MP4 or MP3 file, transcription, subtitles and text to speech, Google search
+(web, News, Scholar, Shopping, Maps places and reviews), web scraping to Markdown, screenshots, research reports, company
+enrichment, work email finding and verification, phone validation, website tech stack and WHOIS, and image generation,
+all through one API key. It also works as a tool for n8n's AI Agent node. n8n has verified it, so it runs on n8n Cloud
+as well as on your own server.
 
 ## Install
 
-- **n8n Cloud & verified nodes panel**: live since 22 December 2026. Search **Suprsonic** in n8n's nodes panel and add it from the canvas (if it does not show, turn on Verified Community Nodes in the Admin Panel and restart the instance).
-- **Self-hosted n8n (immediate)**: open **Settings > Community Nodes**, choose **Install**, and enter `n8n-nodes-suprsonic`.
-- **Importable workflow templates**: see [founden-bot/n8n-suprsonic-workflows](https://github.com/founden-bot/n8n-suprsonic-workflows) and [suprsonic.ai/integrations/n8n](https://suprsonic.ai/integrations/n8n?utm_source=n8n&utm_medium=node&utm_campaign=readme).
+- **n8n Cloud**: search for **Suprsonic** in n8n's node panel and add it (if it does not show, turn on Verified
+  Community Nodes in the Admin Panel and restart the instance).
+- **Self-hosted n8n**: open **Settings > Community Nodes**, choose **Install**, and enter `n8n-nodes-suprsonic`.
+
+Download Video, Generate Subtitles and Text to Speech came with version 0.2.0. n8n Cloud offers a new version once n8n
+has reviewed it, so until it shows there, call `POST https://suprsonic.ai/v1/video/download` from an HTTP Request node
+with the same key: [importable workflows](https://suprsonic.ai/integrations/n8n?utm_source=n8n&utm_medium=node&utm_campaign=readme).
+
+## Download a video
+
+Pick **Media > Download Video**, paste a link, choose MP4, MP3 or M4A and a quality. The step waits until the file is
+ready and puts it on the item as a file (field `data`), ready for a Google Drive, S3, Telegram, Slack or YouTube upload
+step, beside its title, size, length and a download link that works for one hour. A video costs 3 credits and an audio
+file 2, charged only when the file is handed over; a refused or failed download costs nothing.
+
+- **Long videos.** The step waits up to four minutes unless you change **Max Wait**. A download still running by then
+  stops the step with its job ID, or returns that ID when you set **If Not Ready in Time** to do so. **Media > Get
+  Download** picks the same download up again with it, at no extra cost.
+- **Large files.** Files over 200 MB stay as a link unless you raise **Max File Size**, which keeps a small n8n
+  instance from running out of space.
+- **Rights.** Download only what you own or are allowed to use, as each site's terms and copyright law require.
 
 ## Credentials
 
@@ -29,18 +47,22 @@ Larger packs, prepaid balances priced per 1,000 calls and monthly plans are on
 
 ## What Suprsonic credits buy (in plain English)
 
-One Suprsonic API key and one credit balance cover web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (text to speech), image generation, website screenshots, tech stack lookups, and B2B company/email enrichment. Credits never expire and failed calls cost 0 credits.
+One Suprsonic API key and one credit balance cover video downloads (YouTube, TikTok, Instagram, Facebook, X), web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (text to speech), image generation, website screenshots, tech stack lookups, and B2B company/email enrichment. Credits never expire and failed calls cost 0 credits.
 
 ## Working workflow examples
 
 Import any workflow JSON below into n8n (**Workflows > Import from File**), pick your **Suprsonic API** credential on each Suprsonic node, and click **Execute workflow** to see a live result in under 2 minutes:
 
+- [**Download a video and save it to Google Drive**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/video-to-google-drive.json): takes a YouTube, TikTok, Instagram or Facebook link from a form, downloads the MP4 and uploads it to a Drive folder.
+- [**Save a YouTube channel's new videos to Google Drive**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/new-channel-videos-to-google-drive.json): watches a channel's feed and stores every new upload once, unattended.
+- [**Video link to MP3, transcript and SRT subtitles**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/video-to-transcript-and-subtitles.json): downloads a video's audio once, then writes its transcript and a subtitle file from it.
 - [**Lead enrichment (company data + verified email + recent news)**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/lead-enrichment.json): enriches a domain, checks deliverability on a lead email, and fetches recent news in one run.
 - [**Audio or YouTube video transcription brief**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/media-transcribe-brief.json): extracts video details and produces a speaker-labeled transcript with timestamps from any public audio or video URL.
 - [**Competitor page monitor (scrape + screenshot + tech stack)**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/competitor-page-monitor.json): scrapes a URL to Markdown, captures a PNG screenshot, and pulls WHOIS, DNS, and tech-stack intel.
 - [**Google Maps leads + website tech stack + verified email**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/google-maps-leads-and-tech-stack.json): pulls local businesses from Google Maps, inspects their site tech stack, finds a work email, and verifies deliverability on one key.
 - [**Deep web research report + branded cover image**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/deep-research-and-cover-image.json): runs multi-source web research with citations and generates a matching 16:9 editorial cover image in one run.
 - [**Google Shopping & web SERP price tracker**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/google-shopping-and-serp-tracker.json): pulls live Google Shopping product listings, checks organic Google SERP rankings, and scrapes the top landing page to Markdown.
+- [**More importable workflows**](https://github.com/founden-bot/n8n-suprsonic-workflows).
 
 ## Operations
 
@@ -58,16 +80,12 @@ Import any workflow JSON below into n8n (**Workflows > Import from File**), pick
 | Media: Generate Image | Generate images from text prompts |
 | Media: Transcribe | Transcribe audio, video or a YouTube video with speaker diarization and timestamps |
 | Media: Get Video Info | Extract video metadata, available formats, and thumbnail from any URL |
+| Media: Download Video | Download video from any URL and return a temporary download link |
+| Media: Generate Subtitles | Generate SRT/VTT subtitles from audio or video |
+| Media: Text to Speech | Convert text to speech audio |
+| Media: Get Download | Continue a download that was still running and get its file. Checking is free. |
 
-Each operation returns the `data` object of Suprsonic's answer as one item. Prices per call: https://suprsonic.ai/llms.txt.
-
-## Support
-
-support@suprsonic.ai. Source: https://github.com/founden-bot/n8n-nodes-suprsonic.
-
-## Usage terms
-
-Suprsonic API calls and outputs may be used inside your own products, apps, agents, and client workflows. Reselling raw API access is not permitted.
+Each operation returns the `data` object of Suprsonic's answer as one item; Download Video, Get Download and Text to Speech add the file. Prices per call: https://suprsonic.ai/llms.txt.
 
 ## 2026-2027 Open-Web API Benchmarks (Datasets & PDF Reports)
 
@@ -103,3 +121,11 @@ First-hand latency, completion rate, and cost-per-1,000 comparisons of Suprsonic
 - [Best Unified APIs for AI Agents in 2026 (One Key)](https://suprsonic.ai/articles/best-unified-apis-for-ai-agents-in-2026-one-key) (26 APIs + Hosted MCP + keyless x402)
 - [Best Web Search APIs for AI Agents (2026)](https://suprsonic.ai/articles/best-web-search-apis-for-ai-agents-2026) ($3/1K Google SERP, 99.7% completion, [API page](https://suprsonic.ai/apis/search))
 - [Top 10 Scraping APIs for AI Agents (2026)](https://suprsonic.ai/articles/top-10-scraping-apis-for-ai-agents-2026) ($1/1K Fast, $5/1K Standard JS, [API page](https://suprsonic.ai/apis/scrape))
+
+## Support
+
+support@suprsonic.ai. Source: https://github.com/founden-bot/n8n-nodes-suprsonic.
+
+## Usage terms
+
+Suprsonic API calls and outputs may be used inside your own products, apps, agents, and client workflows. Reselling raw API access is not permitted.

@@ -1,0 +1,61 @@
+{
+  "node": "n8n-nodes-suprsonic.suprsonic",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": [
+    "Data & Storage",
+    "Marketing & Content",
+    "Productivity"
+  ],
+  "resources": {
+    "primaryDocumentation": [
+      {
+        "url": "https://suprsonic.ai/integrations/n8n?utm_source=n8n&utm_medium=node&utm_campaign=codex"
+      }
+    ],
+    "credentialDocumentation": [
+      {
+        "url": "https://suprsonic.ai/get-api-key?utm_source=n8n&utm_medium=node&utm_campaign=codex"
+      }
+    ]
+  },
+  "alias": [
+    "video download",
+    "youtube",
+    "youtube download",
+    "youtube to mp3",
+    "tiktok",
+    "tiktok download",
+    "instagram",
+    "instagram reel",
+    "facebook video",
+    "video downloader",
+    "mp4",
+    "mp3",
+    "yt-dlp",
+    "subtitles",
+    "srt",
+    "transcribe",
+    "speech to text",
+    "text to speech",
+    "tts",
+    "web search",
+    "google search",
+    "serp",
+    "google maps",
+    "google shopping",
+    "scrape",
+    "web scraping",
+    "crawl",
+    "markdown",
+    "screenshot",
+    "tech stack",
+    "whois",
+    "company enrichment",
+    "email finder",
+    "email verification",
+    "phone validation",
+    "image generation",
+    "research"
+  ]
+}

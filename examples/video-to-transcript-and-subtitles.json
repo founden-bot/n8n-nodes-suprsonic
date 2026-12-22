@@ -1,0 +1,190 @@
+{
+  "name": "Suprsonic: Video Link to MP3, Transcript and SRT Subtitles",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "5b000000-22aa-4000-8000-000000000000",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5b0000a1-22aa-4000-8000-0000000000a1",
+              "name": "video_url",
+              "value": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5b000001-22aa-4000-8000-000000000001",
+      "name": "Video link",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "video-download",
+        "videoDownloadUrl": "={{ $json.video_url }}",
+        "videoDownloadFormat": "mp3",
+        "videoDownloadQuality": "720",
+        "includeFile": true,
+        "downloadOptions": {}
+      },
+      "id": "5b000002-22aa-4000-8000-000000000002",
+      "name": "Download audio",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "transcribe",
+        "transcribeAudioUrl": "={{ $json.download_url }}",
+        "transcribeOptions": {
+          "speaker_labels": true
+        }
+      },
+      "id": "5b000003-22aa-4000-8000-000000000003",
+      "name": "Transcribe",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "subtitle",
+        "subtitleAudioUrl": "={{ $('Download audio').item.json.download_url }}",
+        "subtitleOptions": {
+          "format": "srt"
+        }
+      },
+      "id": "5b000004-22aa-4000-8000-000000000004",
+      "name": "Write subtitles",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "subtitle_content",
+        "options": {
+          "fileName": "={{ $('Download audio').item.json.title }}.srt"
+        }
+      },
+      "id": "5b000005-22aa-4000-8000-000000000005",
+      "name": "Subtitle file",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Video link to MP3, transcript and subtitles\n\n1. Pick your **Suprsonic API** credential on the three Suprsonic steps (key: suprsonic.ai/get-api-key, 25 free credits).\n2. Put your own link in **Video link** and run it.\n\nThe video's audio is downloaded once; the transcript and the SRT file are both made from it.\n\nDownload only what you own or may use.",
+        "height": 300,
+        "width": 460
+      },
+      "id": "5b000099-22aa-4000-8000-000000000099",
+      "name": "How to use this workflow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -340
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Video link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Video link": {
+      "main": [
+        [
+          {
+            "node": "Download audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download audio": {
+      "main": [
+        [
+          {
+            "node": "Transcribe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe": {
+      "main": [
+        [
+          {
+            "node": "Write subtitles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write subtitles": {
+      "main": [
+        [
+          {
+            "node": "Subtitle file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

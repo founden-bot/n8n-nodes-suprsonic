@@ -1,0 +1,146 @@
+{
+  "name": "Suprsonic: Download a Video and Save It to Google Drive",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Save a video",
+        "formDescription": "Paste a link to a video you own or may use.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Video link",
+              "placeholder": "https://www.youtube.com/watch?v=...",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Quality",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "360"
+                  },
+                  {
+                    "option": "480"
+                  },
+                  {
+                    "option": "720"
+                  },
+                  {
+                    "option": "1080"
+                  },
+                  {
+                    "option": "best"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5b000000-22aa-4000-8000-000000000000",
+      "name": "Video link form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "5b0000f0-22aa-4000-8000-0000000000f0"
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "video-download",
+        "videoDownloadUrl": "={{ $json['Video link'] }}",
+        "videoDownloadFormat": "mp4",
+        "videoDownloadQuality": "={{ $json['Quality'] }}",
+        "includeFile": true,
+        "downloadOptions": {
+          "maxWait": 240
+        }
+      },
+      "id": "5b000001-22aa-4000-8000-000000000001",
+      "name": "Download video",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "name": "={{ $json.filename }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "id": "5b000002-22aa-4000-8000-000000000002",
+      "name": "Upload to Google Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Download a video and save it to Google Drive\n\n1. Pick your **Suprsonic API** credential on **Download video** (key: suprsonic.ai/get-api-key, 25 free credits; a video costs 3).\n2. Pick your Google Drive account and folder.\n3. Open the form and paste a YouTube, TikTok, Instagram or Facebook link.\n\nThe step waits for the file and hands it to Drive. Swap Drive for S3, Telegram, Slack or a YouTube upload: they read the same `data` field.\n\nDownload only what you own or may use.",
+        "height": 300,
+        "width": 460
+      },
+      "id": "5b000099-22aa-4000-8000-000000000099",
+      "name": "How to use this workflow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -340
+      ]
+    }
+  ],
+  "connections": {
+    "Video link form": {
+      "main": [
+        [
+          {
+            "node": "Download video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download video": {
+      "main": [
+        [
+          {
+            "node": "Upload to Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

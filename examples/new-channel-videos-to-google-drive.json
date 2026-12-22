@@ -1,0 +1,117 @@
+{
+  "name": "Suprsonic: Save a YouTube Channel's New Videos to Google Drive",
+  "nodes": [
+    {
+      "parameters": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=YOUR_CHANNEL_ID",
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        }
+      },
+      "id": "5c000000-22aa-4000-8000-000000000000",
+      "name": "New video on the channel",
+      "type": "n8n-nodes-base.rssFeedReadTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "video-download",
+        "videoDownloadUrl": "={{ $json.link }}",
+        "videoDownloadFormat": "mp4",
+        "videoDownloadQuality": "1080",
+        "includeFile": true,
+        "downloadOptions": {
+          "maxWait": 240
+        }
+      },
+      "id": "5c000001-22aa-4000-8000-000000000001",
+      "name": "Download video",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "name": "={{ $json.filename }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "id": "5c000002-22aa-4000-8000-000000000002",
+      "name": "Upload to Google Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Save a channel's new videos to Google Drive\n\n1. Put the channel's ID in the feed address (it starts with UC).\n2. Pick your **Suprsonic API** credential on **Download video** (key: suprsonic.ai/get-api-key, 25 free credits; a video costs 3).\n3. Pick your Google Drive account and folder, then activate the workflow.\n\nEvery new upload is downloaded once, the hour it appears.\n\nUse it for your own channel, or one whose videos you may keep.",
+        "height": 320,
+        "width": 460
+      },
+      "id": "5c000099-22aa-4000-8000-000000000099",
+      "name": "How to use this workflow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -360
+      ]
+    }
+  ],
+  "connections": {
+    "New video on the channel": {
+      "main": [
+        [
+          {
+            "node": "Download video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download video": {
+      "main": [
+        [
+          {
+            "node": "Upload to Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
