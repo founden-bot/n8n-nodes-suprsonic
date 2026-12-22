@@ -9,7 +9,7 @@ transcription and video details, all through one API key. It also works as a too
 
 ## Install
 
-- **n8n Cloud & verified nodes panel**: search **Suprsonic** in n8n's nodes panel (rolling out with n8n's verified release batch).
+- **n8n Cloud & verified nodes panel**: live since 22 December 2026. Search **Suprsonic** in n8n's nodes panel and add it from the canvas (if it does not show, turn on Verified Community Nodes in the Admin Panel and restart the instance).
 - **Self-hosted n8n (immediate)**: open **Settings > Community Nodes**, choose **Install**, and enter `n8n-nodes-suprsonic`.
 - **Importable workflow templates**: see [founden-bot/n8n-suprsonic-workflows](https://github.com/founden-bot/n8n-suprsonic-workflows) and [suprsonic.ai/integrations/n8n](https://suprsonic.ai/integrations/n8n?utm_source=n8n&utm_medium=node&utm_campaign=readme).
 
