@@ -1,0 +1,170 @@
+{
+  "name": "Every new video of a channel, as text",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "every-morning",
+      "name": "Every morning",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "video-list",
+        "videoListUrl": "https://www.youtube.com/@NASA/videos",
+        "videoListMaxVideos": 5
+      },
+      "id": "list-videos",
+      "name": "List its newest videos",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [
+        220,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "logic": "removeItemsWithAlreadySeenKeyValues",
+        "dedupeValue": "={{ $json.url }}",
+        "options": {}
+      },
+      "id": "only-new",
+      "name": "Only new videos",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "transcribe",
+        "transcribeAudioUrl": "={{ $json.url }}"
+      },
+      "id": "transcribe",
+      "name": "What is said in it",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [
+        660,
+        300
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "title",
+              "name": "title",
+              "value": "={{ $('Only new videos').item.json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "url",
+              "name": "url",
+              "value": "={{ $('Only new videos').item.json.url }}",
+              "type": "string"
+            },
+            {
+              "id": "date",
+              "name": "date",
+              "value": "={{ $('Only new videos').item.json.upload_date }}",
+              "type": "string"
+            },
+            {
+              "id": "text",
+              "name": "text",
+              "value": "={{ $json.transcript ?? $json.error }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "one-row",
+      "name": "One row per new video",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every morning": {
+      "main": [
+        [
+          {
+            "node": "List its newest videos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List its newest videos": {
+      "main": [
+        [
+          {
+            "node": "Only new videos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only new videos": {
+      "main": [
+        [
+          {
+            "node": "What is said in it",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "What is said in it": {
+      "main": [
+        [
+          {
+            "node": "One row per new video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

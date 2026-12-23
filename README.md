@@ -1,7 +1,8 @@
 # n8n-nodes-suprsonic
 
 The [Suprsonic](https://suprsonic.ai/?utm_source=n8n&utm_medium=node&utm_campaign=readme) node for [n8n](https://n8n.io): video download from YouTube,
-TikTok, Instagram, Facebook and X as an MP4 or MP3 file, transcription, subtitles and text to speech, Google search
+TikTok, Instagram, Facebook and X as an MP4 or MP3 file, the videos of a channel or playlist, what a video shows and says
+in words an AI step can read, transcription, subtitles and text to speech, Google search
 (web, News, Scholar, Shopping, Maps places and reviews), web scraping to Markdown, screenshots, research reports, company
 enrichment, work email finding and verification, phone validation, website tech stack and WHOIS, and image generation,
 all through one API key. It also works as a tool for n8n's AI Agent node. n8n has verified it, so it runs on n8n Cloud
@@ -13,8 +14,8 @@ as well as on your own server.
   Community Nodes in the Admin Panel and restart the instance).
 - **Self-hosted n8n**: open **Settings > Community Nodes**, choose **Install**, and enter `n8n-nodes-suprsonic`.
 
-Download Video, Generate Subtitles and Text to Speech came with version 0.2.0. n8n Cloud offers a new version once n8n
-has reviewed it, so until it shows there, call `POST https://suprsonic.ai/v1/video/download` from an HTTP Request node
+Download Video, Generate Subtitles and Text to Speech came with version 0.2.0, List Videos and Watch Video with 0.3.0.
+n8n Cloud offers a new version once n8n has reviewed it, so until it shows there, call `POST https://suprsonic.ai/v1/video/download` from an HTTP Request node
 with the same key: [importable workflows](https://suprsonic.ai/integrations/n8n?utm_source=n8n&utm_medium=node&utm_campaign=readme).
 
 ## Download a video
@@ -30,6 +31,23 @@ file 2, charged only when the file is handed over; a refused or failed download 
 - **Large files.** Files over 200 MB stay as a link unless you raise **Max File Size**, which keeps a small n8n
   instance from running out of space.
 - **Rights.** Download only what you own or are allowed to use, as each site's terms and copyright law require.
+
+## Follow a channel, or let an AI step see a video
+
+- **Media > List Videos** takes the link of a YouTube channel or playlist, a TikTok account or a Twitch channel and gives
+  each video as an item of its own (link, title, length, date, views), a channel's newest first: 1 credit for the whole
+  list. Follow it with Download Video, Transcribe or Watch Video.
+- **Media > Watch Video** returns what a video shows and says: a written description of its pictures with times, the
+  pictures themselves as links, and the transcript. Give those words to any AI step. 5 credits for up to 10 minutes of
+  video.
+- **Long videos.** Watch Video, Transcribe and Generate Subtitles wait up to four minutes unless you change **Max Wait**
+  under Options. A step that stopped waiting was not charged, and running it again picks the video up where it was.
+
+## When a step fails
+
+The error names the reason and what to do, and a failed call costs nothing. With **On Error > Continue** in the step's
+settings, an item that failed comes out with its `error` and the other items go on. Several items run five at a time, and
+a key that reaches its calls per minute waits instead of failing.
 
 ## Credentials
 
@@ -55,6 +73,7 @@ Import any workflow JSON below into n8n (**Workflows > Import from File**), pick
 
 - [**Download a video and save it to Google Drive**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/video-to-google-drive.json): takes a YouTube, TikTok, Instagram or Facebook link from a form, downloads the MP4 and uploads it to a Drive folder.
 - [**Save a YouTube channel's new videos to Google Drive**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/new-channel-videos-to-google-drive.json): watches a channel's feed and stores every new upload once, unattended.
+- [**Every new video of a channel, as text**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/new-channel-videos-to-text.json): lists a channel's, playlist's or TikTok account's newest videos each morning and writes out only the ones it has not seen.
 - [**Video link to MP3, transcript and SRT subtitles**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/video-to-transcript-and-subtitles.json): downloads a video's audio once, then writes its transcript and a subtitle file from it.
 - [**Lead enrichment (company data + verified email + recent news)**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/lead-enrichment.json): enriches a domain, checks deliverability on a lead email, and fetches recent news in one run.
 - [**Audio or YouTube video transcription brief**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/media-transcribe-brief.json): extracts video details and produces a speaker-labeled transcript with timestamps from any public audio or video URL.
@@ -78,14 +97,16 @@ Import any workflow JSON below into n8n (**Workflows > Import from File**), pick
 | Email: Verify | Check whether an email address takes mail, or is disposable |
 | Phone: Validate | Check whether a phone number is valid and in service, its line type and carrier |
 | Media: Generate Image | Generate images from text prompts |
-| Media: Transcribe | Transcribe audio, video or a YouTube video with speaker diarization and timestamps |
-| Media: Get Video Info | Extract video metadata, available formats, and thumbnail from any URL |
+| Media: Transcribe | Transcribe audio, a video file or a video from its link, with speaker diarization and timestamps |
+| Media: Get Video Info | Get one video's details and formats, or the videos of a whole channel, playlist or account |
+| Media: Watch Video | Watch a video from its link: time-stamped pictures of what is shown and a time-stamped transcript of what is said |
 | Media: Download Video | Download video from any URL and return a temporary download link |
-| Media: Generate Subtitles | Generate SRT/VTT subtitles from audio or video |
+| Media: Generate Subtitles | Generate SRT/VTT subtitles from audio, a video file or a video's link |
 | Media: Text to Speech | Convert text to speech audio |
 | Media: Get Download | Continue a download that was still running and get its file. Checking is free. |
+| Media: List Videos | Get the videos of a YouTube channel or playlist, a TikTok account or a Twitch channel, one item each. Cost: 1 credit for the whole list. |
 
-Each operation returns the `data` object of Suprsonic's answer as one item; Download Video, Get Download and Text to Speech add the file. Prices per call: https://suprsonic.ai/llms.txt.
+Each operation returns the `data` object of Suprsonic's answer as one item (List Videos: one item per video); Download Video, Get Download and Text to Speech add the file. Prices per call: https://suprsonic.ai/llms.txt.
 
 ## 2026-2027 Open-Web API Benchmarks (Datasets & PDF Reports)
 
