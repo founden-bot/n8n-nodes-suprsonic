@@ -83,7 +83,7 @@ export const OPERATIONS: Record<string, Operation> = {
 		path: "/v1/video/info",
 		fields: [{ name: "videoInfoUrl", send: "url" }],
 		collection: "videoInfoOptions",
-		options: [{ name: "max_videos", send: "max_videos" }],
+		options: [{ name: "caption_times", send: "caption_times" }, { name: "captions", send: "captions" }, { name: "max_videos", send: "max_videos" }],
 	},
 	"video-watch": {
 		method: "POST",
@@ -129,7 +129,8 @@ export const OPERATIONS: Record<string, Operation> = {
 		method: "POST",
 		path: "/v1/video/info",
 		fields: [{ name: "videoListUrl", send: "url" }, { name: "videoListMaxVideos", send: "max_videos" }],
-		options: [],
+		collection: "videoListOptions",
+		options: [{ name: "caption_times", send: "caption_times" }, { name: "captions", send: "captions" }],
 		then: "videos",
 	},
 };

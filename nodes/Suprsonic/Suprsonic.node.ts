@@ -69,7 +69,7 @@ export class Suprsonic implements INodeType {
 					{ name: "Generate Image", value: "images", action: "Generate an image from a prompt", description: "Generate images from text prompts" },
 					{ name: "Generate Subtitles", value: "subtitle", action: "Generate subtitles from audio or video", description: "Generate SRT/VTT subtitles from audio, a video file or a video's link" },
 					{ name: "Get Download", value: "video-download-result", action: "Get the file of a download by its job ID", description: "Continue a download that was still running and get its file. Checking is free." },
-					{ name: "Get Video Info", value: "video-info", action: "Get the details of a video", description: "Get one video's details and formats, or the videos of a whole channel, playlist or account" },
+					{ name: "Get Video Info", value: "video-info", action: "Get the details of a video", description: "Get one video's details, formats and captions (YouTube, TikTok), or the videos of a whole channel, playlist or account" },
 					{ name: "List Videos", value: "video-list", action: "List the videos of a channel or playlist", description: "Get the videos of a YouTube channel or playlist, a TikTok account or a Twitch channel, one item each. Cost: 1 credit for the whole list." },
 					{ name: "Text to Speech", value: "tts", action: "Turn text into speech", description: "Convert text to speech audio" },
 					{ name: "Transcribe", value: "transcribe", action: "Transcribe audio or a video link", description: "Transcribe audio, a video file or a video from its link, with speaker diarization and timestamps" },
@@ -645,6 +645,20 @@ export class Suprsonic implements INodeType {
 				displayOptions: { show: { resource: ["media"], operation: ["video-info"] } },
 				options: [
 					{
+						displayName: "Caption Times",
+						name: "caption_times",
+						type: "boolean",
+						default: false,
+						description: "Whether to with captions: also each line with its start and end in seconds",
+					},
+					{
+						displayName: "Captions",
+						name: "captions",
+						type: "string",
+						default: "",
+						description: "Also return the captions a YouTube video or a TikTok has, in this language: a code such as en or pt-BR, or original for the language it is spoken in. Included in the price.",
+					},
+					{
 						displayName: "Max Videos",
 						name: "max_videos",
 						type: "number",
@@ -849,6 +863,30 @@ export class Suprsonic implements INodeType {
 				default: 20,
 				description: "How many videos to list (1 to 200), a channel's newest first",
 				displayOptions: { show: { resource: ["media"], operation: ["video-list"] } },
+			},
+			{
+				displayName: 'Options',
+				name: "videoListOptions",
+				type: 'collection',
+				placeholder: 'Add option',
+				default: {},
+				displayOptions: { show: { resource: ["media"], operation: ["video-list"] } },
+				options: [
+					{
+						displayName: "Caption Times",
+						name: "caption_times",
+						type: "boolean",
+						default: false,
+						description: "Whether to with captions: also each line with its start and end in seconds",
+					},
+					{
+						displayName: "Captions",
+						name: "captions",
+						type: "string",
+						default: "",
+						description: "Also return the captions a YouTube video or a TikTok has, in this language: a code such as en or pt-BR, or original for the language it is spoken in. Included in the price.",
+					},
+				],
 			},
 		],
 	};

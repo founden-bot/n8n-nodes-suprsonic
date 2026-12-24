@@ -1,3 +1,0 @@
-provider,pricing_model,price_per_1k,monthly_minimum,failed_call_cost,unified_multimodal
-Suprsonic (/v1/serpapi/search.json),"Prepaid dollar balance ($25-$2,500) or packs","$3.00 / 1,000 searches",$0,$0,"Yes (Web, News, Scholar, Shopping)"
-"SerpAPI (Developer Plan, verified Dec 8)","Monthly subscription ($75/mo for 5,000)","$15.00 / 1,000 searches",$75 / mo (Starter $25/mo),Counts against quota on retries,No (SERP only)

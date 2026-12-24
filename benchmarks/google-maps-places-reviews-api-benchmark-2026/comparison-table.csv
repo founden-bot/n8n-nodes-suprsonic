@@ -1,4 +1,0 @@
-provider,pricing_model,price_per_1k,monthly_minimum,failed_call_cost,unified_multimodal
-Suprsonic (vertical=maps / google_maps),Prepaid dollar balance or credit packs,"$6.00 / 1,000 searches (20 places/call)",$0,$0,Yes (+ Site Intel + Email Verify)
-SerpAPI Google Maps (Developer Plan),"Monthly subscription ($75/mo for 5,000)","$15.00 / 1,000 searches",$75 / mo,Monthly credit expiration,No (SERP/Maps only)
-Suprsonic Google Shopping (vertical=shopping),Prepaid dollar balance or credit packs,"$3.00 / 1,000 searches (live: 2,488 ms)",$0,$0,Yes (same key)
