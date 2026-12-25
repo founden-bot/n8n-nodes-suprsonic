@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-suprsonic",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Suprsonic for n8n: download videos from YouTube, TikTok and Instagram, transcribe, subtitle, search Google, scrape pages, enrich companies and verify emails through one API key.",
   "keywords": [
     "n8n-community-node-package",
