@@ -81,6 +81,8 @@ Import any workflow JSON below into n8n (**Workflows > Import from File**), pick
 - [**Google Maps leads + website tech stack + verified email**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/google-maps-leads-and-tech-stack.json): pulls local businesses from Google Maps, inspects their site tech stack, finds a work email, and verifies deliverability on one key.
 - [**Deep web research report + branded cover image**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/deep-research-and-cover-image.json): runs multi-source web research with citations and generates a matching 16:9 editorial cover image in one run.
 - [**Google Shopping & web SERP price tracker**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/google-shopping-and-serp-tracker.json): pulls live Google Shopping product listings, checks organic Google SERP rankings, and scrapes the top landing page to Markdown.
+- [**Video ad creative breakdown (hook, script & scene storyboard)**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/video-ad-creative-breakdown.json): accepts a TikTok, Instagram Reels, YouTube, or Facebook video ad URL via webhook and returns the structured hook, transcript, pacing, and scene-by-scene storyboard via `POST /v1/video/ad-breakdown`.
+- **Self-hosted Docker MCP for n8n AI Agents:** run `docker run --rm -p 3100:3100 -e SUPRSONIC_API_KEY=omk_your_key suprsonicai/mcp-server --http --port 3100` (`linux/amd64` + `linux/arm64`) or connect n8n's MCP Client node directly to `https://suprsonic.ai/v1/mcp`.
 - [**More importable workflows**](https://github.com/founden-bot/n8n-suprsonic-workflows).
 
 ## Operations
