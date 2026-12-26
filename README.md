@@ -160,3 +160,18 @@ Suprsonic API calls and outputs may be used inside your own products, apps, agen
 - **Hosted Streamable HTTP MCP (all 29 tools):** `https://suprsonic.ai/v1/mcp` or focused endpoints `/v1/mcp/web`, `/v1/mcp/enrich`, `/v1/mcp/voice`, `/v1/mcp/video`, plus keyless x402 `/api/pay/mcp`
 - **9-Framework Starter Cookbook (Vercel AI SDK, OpenAI Agents SDK, Google ADK, CrewAI, LangChain, PydanticAI, n8n):** [github.com/founden-bot/suprsonic-mcp-cookbook](https://github.com/founden-bot/suprsonic-mcp-cookbook)
 - **Pricing ($0 on failed calls):** 25 free credits on email confirmation (no card) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=n8n-nodes-suprsonic), non-expiring packs from [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=n8n-nodes-suprsonic), Pro $29/mo (7-day / 300-credit free trial) at [suprsonic.ai/plans](https://suprsonic.ai/plans), or [$290 Pro Annual Pass (24,000 credits)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=n8n-nodes-suprsonic).
+
+## Production Docker + n8n & Apify Drop-In Workflows
+
+Two new copy-paste workflow JSONs are in [`examples/`](./examples/):
+
+- [`examples/docker-yt-dlp-api-pipeline.json`](./examples/docker-yt-dlp-api-pipeline.json): Pair n8n with the self-hosted [`suprsonicai/yt-dlp-api`](https://hub.docker.com/r/suprsonicai/yt-dlp-api) container (`docker compose up -d` starter in [`suprsonic-mcp-cookbook/starters/docker-n8n-suprsonic-stack`](https://github.com/founden-bot/suprsonic-mcp-cookbook/tree/main/starters/docker-n8n-suprsonic-stack)) for cloud-safe YouTube, TikTok, Reels, Facebook, and X video downloads with automatic IP-block fallback.
+- [`examples/apify-drop-in-migration.json`](./examples/apify-drop-in-migration.json): Swap your Apify base URL in one line to `POST https://suprsonic.ai/v1/apify/v2/acts/{actorId}/run-sync-get-dataset-items` with your Suprsonic API key.
+
+### Get & Fund Your API Key in 1 Click
+
+- **25 free credits (no card, n8n snippet prefilled):** [suprsonic.ai/get-api-key?lang=n8n](https://suprsonic.ai/get-api-key?lang=n8n&utm_source=n8n&utm_medium=readme&utm_campaign=api_key)
+- **$9 Starter Pack (500 non-expiring credits, Stripe invoice PDF):** [Buy $9 Starter Pack](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=n8n&utm_medium=readme&utm_campaign=pack)
+- **$29 Developer Pack (2,500 non-expiring credits):** [Buy $29 Developer Pack](https://suprsonic.ai/get-api-key?buy_pack=dev_29&utm_source=n8n&utm_medium=readme&utm_campaign=pack)
+- **Pro Plan ($29/mo, 7-day free trial with 300 credits, then 2,000 cr/mo):** [Start Pro 7-day free trial](https://suprsonic.ai/app/subscription?plan=pro&sent_by=api_dashboard)
+- **$290 Pro Annual Pass (24,000 non-expiring credits, +17% bonus, save $58):** [Buy $290 Pro Annual Pass](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=n8n&utm_medium=readme&utm_campaign=pack)
