@@ -173,5 +173,5 @@ Two new copy-paste workflow JSONs are in [`examples/`](./examples/):
 - **25 free credits (no card, n8n snippet prefilled):** [suprsonic.ai/get-api-key?lang=n8n](https://suprsonic.ai/get-api-key?lang=n8n&utm_source=n8n&utm_medium=readme&utm_campaign=api_key)
 - **$9 Starter Pack (500 non-expiring credits, Stripe invoice PDF):** [Buy $9 Starter Pack](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=n8n&utm_medium=readme&utm_campaign=pack)
 - **$29 Developer Pack (2,500 non-expiring credits):** [Buy $29 Developer Pack](https://suprsonic.ai/get-api-key?buy_pack=dev_29&utm_source=n8n&utm_medium=readme&utm_campaign=pack)
-- **Pro Plan ($29/mo, 7-day free trial with 300 credits, then 2,000 cr/mo):** [Start Pro 7-day free trial](https://suprsonic.ai/app/subscription?plan=pro&sent_by=api_dashboard)
+- **Pro Plan ($29/mo, 7-day free trial with 300 credits, then 2,000 cr/mo):** [Start Pro 7-day free trial](https://suprsonic.ai/app/subscription?plan=pro&sent_by=api_dashboard&screen_hint=signup)
 - **$290 Pro Annual Pass (24,000 non-expiring credits, +17% bonus, save $58):** [Buy $290 Pro Annual Pass](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=n8n&utm_medium=readme&utm_campaign=pack)
