@@ -25,6 +25,10 @@ ready and puts it on the item as a file (field `data`), ready for a Google Drive
 step, beside its title, size, length and a download link that works for one hour. A video costs 3 credits and an audio
 file 2, charged only when the file is handed over; a refused or failed download costs nothing.
 
+- **Short requests (0.3.3).** For whole videos or audio, turn on **Background** in **Download Options**.
+  If the status is `processing`, pass `retry_after_seconds` to a Wait step, then the `job_id` to **Get Download**
+  with **Background** on. Repeat while processing. A `done` item contains the link. Turn off **Include File** for
+  link-only delivery. Leave Background off for clips.
 - **Long videos.** The step waits up to four minutes unless you change **Max Wait**. A download still running by then
   stops the step with its job ID, or returns that ID when you set **If Not Ready in Time** to do so. **Media > Get
   Download** picks the same download up again with it, at no extra cost.

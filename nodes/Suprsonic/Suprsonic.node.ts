@@ -618,6 +618,13 @@ export class Suprsonic implements INodeType {
 						description: "Language spoken, as a code such as en or pt-BR. Left out, it is recognized.",
 					},
 					{
+						displayName: "Source Job ID",
+						name: "source_job_id",
+						type: "string",
+						default: "",
+						description: "When status is processing, send the returned source_job_id with the same inputs after retry_after_seconds to follow that download, including a failure. Omit on the first call.",
+					},
+					{
 						displayName: "Speaker Labels",
 						name: "speaker_labels",
 						type: "boolean",
@@ -708,6 +715,13 @@ export class Suprsonic implements INodeType {
 						description: "How many pictures to take, spread evenly over the part watched (1 to 48)",
 					},
 					{
+						displayName: "Source Job ID",
+						name: "source_job_id",
+						type: "string",
+						default: "",
+						description: "When status is processing, send the returned source_job_id with the same inputs after retry_after_seconds to follow that download, including a failure. Omit on the first call.",
+					},
+					{
 						displayName: "Start (Seconds)",
 						name: "start_seconds",
 						type: "number",
@@ -791,6 +805,13 @@ export class Suprsonic implements INodeType {
 			},
 			...downloadFields("video-download", [
 				{
+					displayName: "Background",
+					name: "background",
+					type: "boolean",
+					default: false,
+					description: "Whether to return the job ID immediately while a whole file is processing. Use Get Download with that ID after retry_after_seconds. Leave off for clips.",
+				},
+				{
 					displayName: "End (Seconds)",
 					name: "end_seconds",
 					type: "number",
@@ -837,6 +858,13 @@ export class Suprsonic implements INodeType {
 						type: "string",
 						default: "",
 						description: "Language spoken, as a code such as en or pt-BR. Left out, it is recognized.",
+					},
+					{
+						displayName: "Source Job ID",
+						name: "source_job_id",
+						type: "string",
+						default: "",
+						description: "When status is processing, send the returned source_job_id with the same inputs after retry_after_seconds to follow that download, including a failure. Omit on the first call.",
 					},
 					...waitFields,
 				],
@@ -902,7 +930,15 @@ export class Suprsonic implements INodeType {
 				description: "The job_id a Download Video step returned while its download was still running",
 				displayOptions: { show: { resource: ["media"], operation: ["video-download-result"] } },
 			},
-			...downloadFields("video-download-result"),
+			...downloadFields("video-download-result", [
+				{
+					displayName: "Background",
+					name: "background",
+					type: "boolean",
+					default: false,
+					description: "Whether to return the job ID immediately while a whole file is processing. Use Get Download with that ID after retry_after_seconds. Leave off for clips.",
+				},
+			]),
 			{
 				displayName: "URL",
 				name: "videoListUrl",

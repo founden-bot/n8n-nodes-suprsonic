@@ -118,7 +118,7 @@ async function finalAnswer(
 	let request = body;
 	for (;;) {
 		const { answer, retryAfter } = await ask.call(this, operation, request, itemIndex, waitUntil);
-		if (answer && answer.status !== 'processing') return answer;
+		if (answer && (answer.status !== 'processing' || body.background === true)) return answer;
 
 		const pause = Math.max(1, Number(answer?.retry_after_seconds ?? retryAfter ?? 5)) * 1000;
 		const jobId = operation.askAgainWith && answer?.[operation.askAgainWith];
@@ -136,6 +136,7 @@ async function finalAnswer(
 			throw new NodeOperationError(this.getNode(), 'The workflow was stopped', { itemIndex });
 		}
 		if (jobId) request = { [operation.askAgainWith as string]: jobId };
+		else if (answer?.source_job_id) request = { ...request, source_job_id: answer.source_job_id };
 	}
 }
 
