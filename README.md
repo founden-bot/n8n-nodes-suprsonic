@@ -15,7 +15,7 @@ as well as on your own server.
 - **Self-hosted n8n**: open **Settings > Community Nodes**, choose **Install**, and enter `n8n-nodes-suprsonic`.
 
 Download Video, Generate Subtitles and Text to Speech came with version 0.2.0, List Videos and Watch Video with 0.3.0, YouTube and TikTok captions with 0.3.1, and Break Down Ad plus frame-accurate video clipping (`start_seconds`/`end_seconds` under Download Options) with 0.3.2.
-n8n Cloud offers a new version once n8n has reviewed it, so until it shows there, call `POST https://suprsonic.ai/v1/video/download` from an HTTP Request node
+n8n has approved 0.3.3, so all of them work on n8n Cloud too. Without the node, call `POST https://suprsonic.ai/v1/video/download` from an HTTP Request node
 with the same key: [importable workflows](https://suprsonic.ai/integrations/n8n?utm_source=n8n&utm_medium=node&utm_campaign=readme).
 
 ## Download a video
