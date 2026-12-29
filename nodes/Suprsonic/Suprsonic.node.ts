@@ -712,7 +712,7 @@ export class Suprsonic implements INodeType {
 						name: "frames",
 						type: "number",
 						default: 24,
-						description: "How many pictures to take, spread evenly over the part watched (1 to 48)",
+						description: "Sample up to this many pictures across the selection (1 to 48). Use 1 for a JPEG at the start.",
 					},
 					{
 						displayName: "Source Job ID",
