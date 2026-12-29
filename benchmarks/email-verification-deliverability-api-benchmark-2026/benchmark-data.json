@@ -12,11 +12,11 @@
     "failed_call_cost_usd": 0.0
   },
   "volume_pricing": "$6.00 / 1,000 verifications on prepaid balance",
-  "plain_english_credits": "One Suprsonic API key and one non-expiring credit balance cover web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (TTS), image generation, website screenshots, tech stack/WHOIS, and B2B company/email enrichment.",
+  "plain_english_credits": "One Suprsonic API key and one prepaid credit balance cover web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (TTS), image generation, website screenshots, tech stack/WHOIS, and B2B company/email enrichment.",
   "comparison": [
     {
       "provider": "Suprsonic (/v1/email/verify)",
-      "pricing_model": "Prepaid balance ($25+) or non-expiring packs",
+      "pricing_model": "Prepaid balance ($25+) or prepaid packs",
       "price_per_1k": "$6.00 / 1,000 verifications",
       "monthly_minimum": "$0",
       "failed_call_cost": "$0",
