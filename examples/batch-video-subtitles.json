@@ -109,7 +109,7 @@
     },
     {
       "parameters": {
-        "content": "### How it works\nEditors can save existing captions for a batch of public TikTok and YouTube recordings. Run manually to download a ZIP with one SRT file per usable track. The index lists every distinct recording, its language when known, and any missing tracks or errors. No audio is transcribed.\n\n### Setup\n1. Have an n8n owner or admin [install the verified Suprsonic node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes). Tested with n8n 2.50.23 and n8n-nodes-suprsonic 0.3.4.\n2. Connect a Suprsonic API credential in **Read existing captions**.\n3. In **Paste recording links**, replace the placeholder with links to recordings you can use. Paste one per line or separate with commas. Use full TikTok post links or YouTube video links. Set **credit_limit** for this run. Allow up to one credit per distinct video.\n4. Execute the workflow. Open **Download subtitle ZIP** and download the file under **Binary**.\n\n### Customization\nAdjust the limit for your next batch. Check index.json for gaps and review automatic captions. A platform may withhold a track, even for public videos. For failed requests, check the caption node, then paste only the links from retry.txt into a new run. Repeating a successful lookup can cost credits again.",
+        "content": "### How it works\nEditors can save timed subtitles from public TikTok and YouTube recordings in one ZIP. Each manual run checks for duplicates, asks Suprsonic for existing captions and writes one SRT file per usable track. If a recording has no available captions, it appears in the index. The workflow never transcribes audio.\n\n### Setup\n1. An n8n owner or admin can [install the verified Suprsonic node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes). Tested on self-hosted n8n 2.50.23 with n8n-nodes-suprsonic 0.3.4.\n2. [Get a Suprsonic API key](https://suprsonic.ai/get-api-key?utm_source=n8n&utm_medium=workflow&utm_campaign=caption_zip) and save it in the credential for **Read existing captions**.\n3. In **Paste recording links**, replace the placeholder with full TikTok post or YouTube video links you have permission to use. Separate links with commas or new lines.\n4. Set **credit_limit**. Allow one credit per distinct video. Four links with one duplicate need a limit of at least three.\n5. Click **Execute workflow**. Open **Download subtitle ZIP** and download the file under **Binary**.\n\n### Customization\nFor the next run, replace the links and adjust the limit. Check index.json for gaps and review automatic captions. After fixing a request error, paste just the links in retry.txt to avoid paying again for successful lookups.",
         "width": 528,
         "height": 544,
         "color": 1
@@ -125,7 +125,7 @@
     },
     {
       "parameters": {
-        "content": "## Check the batch before spending credits\nUnsupported links or a batch over your limit stop the run here. Different links to the same recording count once per run.",
+        "content": "## Check the batch before spending credits\nDuplicates count once per run. If a link is invalid or the batch exceeds your limit, fix the input and run again. No requests have been sent.",
         "width": 704,
         "height": 384,
         "color": 7
@@ -141,7 +141,7 @@
     },
     {
       "parameters": {
-        "content": "## Package the original captions\nKeep the source timings. A failed request or an invalid cue goes in the index so you can still download the other tracks.",
+        "content": "## Save subtitles and check for gaps\nThe ZIP includes index.json even if no tracks are available. Only failed requests go into retry.txt. If a subtitle has invalid timing or text, the index identifies the line to check.",
         "width": 704,
         "height": 384,
         "color": 7
