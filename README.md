@@ -1,5 +1,8 @@
 # n8n-nodes-suprsonic
 
+
+> **1-Click Editor MCP & Auto-Top-Up:** Use the same pay-on-success balance inside [Cursor](https://suprsonic.ai/mcp?client=cursor) or [VS Code](https://suprsonic.ai/mcp?client=vscode) (`https://suprsonic.ai/v1/mcp/connect`), and enable optional single-checkout Auto-Top-Up on [suprsonic.ai/plans](https://suprsonic.ai/plans) so automated video jobs never stop at HTTP 402.
+
 The [Suprsonic](https://suprsonic.ai/?utm_source=n8n&utm_medium=node&utm_campaign=readme) node for [n8n](https://n8n.io): video download from YouTube,
 TikTok, Instagram, Facebook and X as an MP4 or MP3 file, the videos of a channel or playlist, what a video shows and says
 in words an AI step can read, transcription, subtitles and text to speech, Google search
