@@ -15,7 +15,7 @@ as well as on your own server.
 - **Self-hosted n8n**: open **Settings > Community Nodes**, choose **Install**, and enter `n8n-nodes-suprsonic`.
 
 Download Video, Generate Subtitles and Text to Speech came with version 0.2.0, List Videos and Watch Video with 0.3.0, YouTube and TikTok captions with 0.3.1, and Break Down Ad plus frame-accurate video clipping (`start_seconds`/`end_seconds` under Download Options) with 0.3.2.
-n8n approved the latest 0.3.4 update on 30 Dec 2026, so all of them work on n8n Cloud too. Without the node, call `POST https://suprsonic.ai/v1/video/download` from an HTTP Request node
+These operations are available on n8n Cloud. To download a video without the community node, call `POST https://suprsonic.ai/v1/video/download` from an HTTP Request node
 with the same key: [importable workflows](https://suprsonic.ai/integrations/n8n?utm_source=n8n&utm_medium=node&utm_campaign=readme).
 
 ## Download a video
@@ -73,8 +73,9 @@ One Suprsonic API key and one credit balance cover video downloads (YouTube, Tik
 
 ## Working workflow examples
 
-Import any workflow JSON below into n8n (**Workflows > Import from File**), pick your **Suprsonic API** credential on each Suprsonic node, and click **Execute workflow** to see a live result in under 2 minutes:
+Import a workflow with **Import from File**, select your **Suprsonic API** credential on each Suprsonic node, and replace the example inputs before you click **Execute workflow**.
 
+- [**Export existing TikTok and YouTube captions as a ZIP of SRT files**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/batch-video-subtitles.json). Paste your recording links and set a credit limit. The workflow checks for duplicates, lists missing tracks in the index, and gives you a retry list for failed requests. Allow up to one credit per distinct video per run. [See the setup and a tested example](https://github.com/founden-bot/n8n-suprsonic-workflows#export-existing-captions-in-a-batch).
 - [**Download a video and save it to Google Drive**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/video-to-google-drive.json): takes a YouTube, TikTok, Instagram or Facebook link from a form, downloads the MP4 and uploads it to a Drive folder.
 - [**Save a YouTube channel's new videos to Google Drive**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/new-channel-videos-to-google-drive.json): watches a channel's feed and stores every new upload once, unattended.
 - [**Every new video of a channel, as text**](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/new-channel-videos-to-text.json): lists a channel's, playlist's or TikTok account's newest videos each morning and writes out only the ones it has not seen.

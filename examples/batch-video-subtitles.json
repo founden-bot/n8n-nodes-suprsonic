@@ -1,0 +1,220 @@
+{
+  "name": "Export TikTok and YouTube captions to SRT files in a ZIP with Suprsonic",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "30a5e689-8294-526f-a579-2f42b195783b",
+      "name": "Start export",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6e772405-003a-555f-ac02-a24db96a96b1",
+              "name": "links",
+              "type": "string",
+              "value": "Paste one video URL per line"
+            },
+            {
+              "id": "6dc91322-1584-5c45-bf04-6c77e23c41fd",
+              "name": "credit_limit",
+              "type": "number",
+              "value": 10
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "20fa54db-c986-52d8-a4fb-fb6f39662435",
+      "name": "Paste recording links",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const { links, credit_limit } = $input.first().json;\nconst videos = new Map();\nconst invalid = [];\nconst youtubeId = /^[a-zA-Z0-9_-]{11}$/;\n\nfunction parse(line) {\n  const clean = line.split('#')[0];\n  const [base, query = ''] = clean.split('?');\n  const [scheme, slash, domain, ...path] = base.split('/');\n  if (!['https:', 'http:'].includes(scheme.toLowerCase()) || slash !== '' || !domain) return;\n  const host = domain.toLowerCase();\n  if (path.at(-1) === '') path.pop();\n  if (['www.tiktok.com', 'tiktok.com', 'm.tiktok.com'].includes(host)) {\n    const [handle, kind, id] = path;\n    if (path.length !== 3 || !/^@[a-zA-Z0-9_.]+$/.test(handle) || kind !== 'video' || !/^[0-9]+$/.test(id)) return;\n    return { key: 'tiktok-' + id, url: 'https://www.tiktok.com/' + handle + '/video/' + id };\n  }\n  let id;\n  if (host === 'youtu.be' && path.length === 1) id = path[0];\n  if (['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(host)) {\n    if (path.length === 1 && path[0] === 'watch') {\n      const values = query.split('&').filter(pair => pair.startsWith('v='));\n      if (values.length === 1) id = values[0].slice(2);\n    }\n    if (path.length === 2 && ['shorts', 'embed', 'live'].includes(path[0])) id = path[1];\n  }\n  if (id && youtubeId.test(id)) return { key: 'youtube-' + id, url: 'https://www.youtube.com/watch?v=' + id };\n}\n\nfor (const [i, raw] of String(links ?? '').split(/\\r\\n|[\\n\\r,]/).entries()) {\n  const line = raw.trim();\n  if (!line) continue;\n  const video = parse(line);\n  if (!video) invalid.push(i + 1);\n  else if (!videos.has(video.key)) videos.set(video.key, { json: video });\n}\nif (invalid.length) throw new Error('Replace the placeholder or fix entry number(s) ' + invalid.join(', ') + '. Use a full TikTok post link or a YouTube video link, one per line or separated by commas. No requests sent.');\nif (!videos.size) throw new Error('Paste your recording links in the links field first.');\nif (!Number.isSafeInteger(credit_limit) || credit_limit < videos.size) throw new Error('The ' + videos.size + ' distinct videos could use ' + videos.size + ' credits. Split the list or set credit_limit to that many credits. No requests sent.');\nreturn [...videos.values()];"
+      },
+      "id": "ba8a9c7d-4983-512f-9c61-dec7553ae10a",
+      "name": "Check and deduplicate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "video-info",
+        "videoInfoUrl": "={{ $json.url }}",
+        "videoInfoOptions": {
+          "captions": "original",
+          "caption_times": true,
+          "max_videos": 1
+        }
+      },
+      "id": "d33a0263-9984-52e6-87be-ed8f818bcbfc",
+      "name": "Read existing captions",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [
+        704,
+        80
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const rows = [];\nconst binary = {};\nconst retry = [];\nfunction stamp(ms) {\n  const pair = n => String(n).padStart(2, '0');\n  return [pair(Math.floor(ms / 3600000)), pair(Math.floor(ms / 60000) % 60), pair(Math.floor(ms / 1000) % 60)].join(':') + ',' + String(ms % 1000).padStart(3, '0');\n}\n\nfunction cue(line, number, previousStart) {\n  if (!Number.isFinite(line?.start) || !Number.isFinite(line?.end) || typeof line.text !== 'string') return;\n  const start = Math.round(line.start * 1000);\n  const end = Math.round(line.end * 1000);\n  const text = line.text.replaceAll('\\u0000', '').split(/\\r\\n|\\n|\\r/).map(s => s.trim()).filter(Boolean).join('\\r\\n');\n  if (line.start < 0 || !Number.isSafeInteger(end) || start < previousStart || end <= start || !text) return;\n  return { start, block: number + '\\r\\n' + stamp(start) + ' --> ' + stamp(end) + '\\r\\n' + text + '\\r\\n\\r\\n' };\n}\n\nconst answers = $input.all();\nfor (const [i, item] of answers.entries()) {\n  const { key, url } = $('Check and deduplicate').itemMatching(i).json;\n  const { captions, title, error } = item.json;\n  const row = { url, title: title ?? null };\n  rows.push(row);\n  if (error || captions === undefined) {\n    row.status = 'request_failed';\n    retry.push(url);\n    continue;\n  }\n  if (captions === null) {\n    row.status = 'no_captions';\n    continue;\n  }\n  row.language = captions.language ?? null;\n  row.automatic = captions.automatic ?? null;\n  const lines = Array.isArray(captions.lines) ? captions.lines : [];\n  const blocks = [];\n  let previousStart = 0;\n  for (const [index, line] of lines.entries()) {\n    const entry = cue(line, index + 1, previousStart);\n    if (!entry) {\n      row.invalid_line = index + 1;\n      break;\n    }\n    blocks.push(entry.block);\n    previousStart = entry.start;\n  }\n  if (!blocks.length || blocks.length !== lines.length) {\n    row.status = 'check_timing_or_text';\n    continue;\n  }\n  row.status = 'exported';\n  row.cues = blocks.length;\n  row.file = String(i + 1).padStart(3, '0') + '-' + key + '.srt';\n  binary['track' + i] = await this.helpers.prepareBinaryData(Buffer.from(blocks.join(''), 'utf8'), row.file, 'application/x-subrip');\n}\nconst exported = Object.keys(binary).length;\nconst summary = { recordings: rows.length, exported, needs_review: rows.length - exported };\nbinary.index = await this.helpers.prepareBinaryData(Buffer.from(JSON.stringify({ ...summary, recordings_detail: rows }, null, 2)), 'index.json', 'application/json');\nif (retry.length) binary.retry = await this.helpers.prepareBinaryData(Buffer.from(retry.join('\\n') + '\\n'), 'retry.txt', 'text/plain');\nreturn [{ json: { ...summary, files: Object.keys(binary).join(',') }, binary }];"
+      },
+      "id": "30d74833-483a-54e6-88e2-ab13f2e6e865",
+      "name": "Build SRT and index",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        928,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "compress",
+        "binaryPropertyName": "={{ $json.files }}",
+        "outputFormat": "zip",
+        "fileName": "subtitles.zip",
+        "binaryPropertyOutput": "data"
+      },
+      "id": "1d1b8e50-396d-5f83-b4a2-cdac99137fc0",
+      "name": "Download subtitle ZIP",
+      "type": "n8n-nodes-base.compression",
+      "typeVersion": 1.2,
+      "position": [
+        1152,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### How it works\nEditors can save existing captions for a batch of public TikTok and YouTube recordings. Run manually to download a ZIP with one SRT file per usable track. The index lists every distinct recording, its language when known, and any missing tracks or errors. No audio is transcribed.\n\n### Setup\n1. Have an n8n owner or admin [install the verified Suprsonic node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes). Tested with n8n 2.50.23 and n8n-nodes-suprsonic 0.3.4.\n2. Connect a Suprsonic API credential in **Read existing captions**.\n3. In **Paste recording links**, replace the placeholder with links to recordings you can use. Paste one per line or separate with commas. Use full TikTok post links or YouTube video links. Set **credit_limit** for this run. Allow up to one credit per distinct video.\n4. Execute the workflow. Open **Download subtitle ZIP** and download the file under **Binary**.\n\n### Customization\nAdjust the limit for your next batch. Check index.json for gaps and review automatic captions. A platform may withhold a track, even for public videos. For failed requests, check the caption node, then paste only the links from retry.txt into a new run. Repeating a successful lookup can cost credits again.",
+        "width": 528,
+        "height": 544,
+        "color": 1
+      },
+      "id": "8b80744d-3d4f-5e8a-a2f9-e7f398df7904",
+      "name": "Export setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        -144
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Check the batch before spending credits\nUnsupported links or a batch over your limit stop the run here. Different links to the same recording count once per run.",
+        "width": 704,
+        "height": 384,
+        "color": 7
+      },
+      "id": "97480214-3215-51f5-b8ef-ab4d28d20f70",
+      "name": "Input checks",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Package the original captions\nKeep the source timings. A failed request or an invalid cue goes in the index so you can still download the other tracks.",
+        "width": 704,
+        "height": 384,
+        "color": 7
+      },
+      "id": "767a59bb-7b05-5094-9e9c-4e5f483c1959",
+      "name": "Subtitle files",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        656,
+        -80
+      ]
+    }
+  ],
+  "connections": {
+    "Start export": {
+      "main": [
+        [
+          {
+            "node": "Paste recording links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Paste recording links": {
+      "main": [
+        [
+          {
+            "node": "Check and deduplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check and deduplicate": {
+      "main": [
+        [
+          {
+            "node": "Read existing captions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read existing captions": {
+      "main": [
+        [
+          {
+            "node": "Build SRT and index",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build SRT and index": {
+      "main": [
+        [
+          {
+            "node": "Download subtitle ZIP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
